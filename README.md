@@ -36,4 +36,4 @@ The Vite server prints the local URL when it starts.
 | `npm run lint` | Run Oxlint |
 | `npm run qa` | Run the Playwright responsive and interaction checks; start the dev server first |
 
-The portrait and résumé in `public/assets` and `public/resume` are copied from the existing portfolio source. The source directory was not modified.
+The portrait (`public/PixProfilePic.*`), personal mark (`public/jedv-mark.svg`), credentials, and résumé are reused from the original portfolio source. The original source directory was not modified.

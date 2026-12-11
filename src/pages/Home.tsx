@@ -16,7 +16,11 @@ export function Home() {
       </div>
       <div className="hero-visual" data-reveal="clip">
         <div className="hero-index">JEDV <span>· 23°55′ N / 120°38′ E</span></div>
-        <img src="/assets/john-eduard-de-villa.avif" alt="Monochrome portrait of John Eduard De Villa" fetchPriority="high" />
+        <picture>
+          <source srcSet="/PixProfilePic.avif" type="image/avif" />
+          <source srcSet="/PixProfilePic.webp" type="image/webp" />
+          <img src="/PixProfilePic.png" alt="Monochrome portrait of John Eduard De Villa" fetchPriority="high" />
+        </picture>
         <div className="hero-caption"><span>Independent developer</span><span>Est. 2023 / Philippines</span></div>
       </div>
       <div className="hero-side-note" aria-hidden="true">DESIGN SYSTEMS · DATA PIPELINES · FIELD SOFTWARE</div>

@@ -24,7 +24,7 @@ export function Nav() {
   }, [open])
   return <header className="site-nav">
     <div className="nav-inner wrap">
-      <TransitionLink to="/" className="wordmark" aria-label="John Eduard De Villa, home"><span>JEDV</span><small>Portfolio / 2026</small></TransitionLink>
+      <TransitionLink to="/" className="wordmark" aria-label="John Eduard De Villa, home"><img className="wordmark-mark" src="/jedv-mark.svg" alt="" width="32" height="32" /><span className="wordmark-copy"><span>JEDV</span><small>Portfolio / 2026</small></span></TransitionLink>
       <nav id="primary-navigation" className={`nav-links ${open ? 'is-open' : ''}`} aria-label="Primary">
         {links.map((item) => <TransitionLink key={item.to} to={item.to} aria-current={pathname === item.to ? 'page' : undefined} onClick={() => setOpen(false)}>{item.label}</TransitionLink>)}
       </nav>
