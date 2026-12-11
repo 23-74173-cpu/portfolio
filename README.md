@@ -1,3 +1,5 @@
+# portfolio
+
 # John Eduard De Villa — Portfolio
 
 A responsive five-page portfolio presenting work in backend development, data engineering, analytics, and embedded systems. The app is built with React, TypeScript, Vite, React Router, and the project's existing motion tooling.
