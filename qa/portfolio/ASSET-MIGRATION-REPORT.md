@@ -74,7 +74,7 @@ Vite's production output includes the portrait formats, all 12 credential scans 
 - `npm run build`: passed; the assets above are present in `dist/`.
 - `npm run lint`: exited successfully with four existing advisory warnings in `useMedia.ts`, `Counter.tsx`, `PageTransition.tsx`, and `CipherPortrait.tsx`.
 - `npm run qa`: 98/98 checks passed across all five routes at desktop, tablet, and mobile sizes; zero runtime errors.
-- Targeted browser checks: 31 skill items present; MySQL hover changed its icon to `#4479A1` with a 4 px soft glow and 1.08 icon-only scale; dimensions of the item stayed unchanged. Keyboard focus produced the same brand treatment and a visible outline. Touch/reduced-motion mode kept neutral icons and readable text with no horizontal overflow (390 px document width).
+- Targeted browser checks: 31 skill items present; all 22 brand-colored logo mappings produced their configured color on hover. MySQL changed to `#4479A1` with a 4 px soft glow and 1.08 icon-only scale; dimensions of the item stayed unchanged. Keyboard focus produced the same brand treatment and a visible outline. Touch/reduced-motion mode kept neutral icons and readable text with no horizontal overflow (390 px document width).
 - Original JEDV SVG: `svg_audit.py` scored 99/100. Rendered and reviewed at 16, 24, and 32 px; no redesign was warranted.
 - Social preview: reviewed the generated PNG at 1200×630; it displays the original mark and verified portfolio identity without the source PNG's unverified count claims.
 

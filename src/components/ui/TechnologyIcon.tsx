@@ -86,6 +86,7 @@ const technologyColors: Record<string, BrandColor> = {
   'git / github': { ink: '#24292F', glow: '#636A73' },
   'raspberry pi': { ink: '#C51D4A' },
   arduino: { ink: '#00878F' },
+  linux: { ink: '#252525', glow: '#686868' },
   javascript: { ink: '#8A6D00', glow: '#F7DF1E' },
   typescript: { ink: '#3178C6' },
   java: { ink: '#C76E00', glow: '#ED8B00' },
