@@ -3,7 +3,8 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
 const base = process.env.QA_BASE ?? 'http://127.0.0.1:5173'
-const out = path.resolve('qa/portfolio')
+const out = path.resolve(process.env.QA_OUT ?? 'qa/audit/after')
+if (!['127.0.0.1', 'localhost', '[::1]'].includes(new URL(base).hostname)) throw new Error('QA is restricted to a local test server.')
 const routes = ['/', '/projects', '/experience', '/about', '/contact']
 const results = []
 const errors = []
@@ -38,7 +39,12 @@ try {
       check(`${viewport.name} ${route} has main landmark`, audit.main)
       check(`${viewport.name} ${route} has no demo company copy`, !audit.fake)
       check(`${viewport.name} ${route} has named controls and unique ids`, audit.unnamed === 0 && audit.duplicateIds.length === 0, `${audit.unnamed} unnamed, ${audit.duplicateIds.length} duplicate ids`)
-      if (viewport.name !== 'tablet') await page.screenshot({ path: path.join(out, `${route === '/' ? 'home' : route.slice(1)}-${viewport.name}.png`), fullPage: true })
+      for (const image of await page.locator('img[loading="lazy"]').all()) {
+        await image.scrollIntoViewIfNeeded()
+        await image.evaluate((node) => node.decode())
+      }
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+      await page.screenshot({ path: path.join(out, `${route === '/' ? 'home' : route.slice(1)}-${viewport.name}.png`), fullPage: true })
     }
     await page.close()
   }
@@ -73,8 +79,8 @@ try {
   const requestContext = await browser.newContext()
   const resume = await requestContext.request.get(`${base}/resume/Joed_De_Villa_Resume.pdf`)
   check('résumé PDF is served', resume.ok() && (resume.headers()['content-type'] ?? '').includes('pdf'), resume.headers()['content-type'] ?? '')
-  const portrait = await requestContext.request.get(`${base}/assets/john-eduard-de-villa.avif`)
-  check('portrait asset is served', portrait.ok(), String(portrait.status()))
+   const portrait = await requestContext.request.get(`${base}/PixProfilePic.avif`)
+   check('portrait asset is served', portrait.ok() && (portrait.headers()['content-type'] ?? '').includes('image/avif') && (await portrait.body()).length > 1000, `${portrait.status()} ${portrait.headers()['content-type']}`)
   await requestContext.close()
   check('browser reports no runtime errors', errors.length === 0, errors.slice(0, 6).join(' | '))
 } finally {

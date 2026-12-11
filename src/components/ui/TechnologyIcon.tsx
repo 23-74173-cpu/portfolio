@@ -1,122 +1,180 @@
-import type { CSSProperties } from 'react'
+import type { ComponentType } from 'react'
 import {
   SiArduino,
+  SiClaude,
+  SiCodeigniter,
+  SiCplusplus,
   SiCss,
+  SiCursor,
   SiDocker,
+  SiExpo,
   SiExpress,
+  SiGit,
   SiGithub,
+  SiHostinger,
   SiHtml5,
   SiJavascript,
+  SiJsonwebtokens,
   SiLaravel,
   SiLinux,
   SiMariadb,
   SiMysql,
+  SiNextdotjs,
   SiNodedotjs,
-  SiOpenjdk,
+  SiOpencode,
   SiPhp,
   SiPython,
+  SiRailway,
   SiRaspberrypi,
   SiReact,
   SiSharp,
   SiSqlite,
+  SiTailwindcss,
   SiTypescript,
+  SiVercel,
+  SiXampp,
 } from 'react-icons/si'
+import { FaJava, FaWindows } from 'react-icons/fa'
+import { IoLogoTableau } from 'react-icons/io5'
 import {
-  FaBrain,
-  FaChartArea,
-  FaChartBar,
-  FaChartPie,
-  FaDatabase,
-  FaKey,
-  FaNetworkWired,
-  FaProjectDiagram,
-  FaShieldAlt,
-} from 'react-icons/fa'
-import type { IconType } from 'react-icons'
+  Brain,
+  ChartSpline,
+  Database,
+  KeyRound,
+  LockKeyhole,
+  Network,
+  ScrollText,
+  Sparkles,
+  Table2,
+  TrendingUp,
+  Webhook,
+  Workflow,
+} from 'lucide-react'
 
-type BrandColor = { ink: string; glow?: string }
+type GlyphProps = {
+  className?: string
+  size?: number
+  'aria-hidden'?: boolean
+  focusable?: 'true' | 'false'
+}
+type Glyph = ComponentType<GlyphProps>
 
-const technologyIcons: Record<string, IconType> = {
+// Product silhouette from Wikimedia's New Power BI Logo.svg (Microsoft mark),
+// with gradients/shadows replaced by monochrome fills. No external asset load.
+const PowerBiMark = ({ className, size = 16 }: GlyphProps) => (
+  <svg className={className} width={size} height={size} viewBox="0 0 630 630" fill="currentColor" aria-hidden="true" focusable="false">
+    <g transform="translate(77.5 0)">
+      <rect x="256" width="219" height="630" rx="26" />
+      <path opacity=".8" d="M346 604v26H153c-14.36 0-26-11.64-26-26V183c0-14.36 11.64-26 26-26h167c14.36 0 26 11.64 26 26v421Z" />
+      <path opacity=".65" d="M219 604v26H26c-14.36 0-26-11.64-26-26V341c0-14.36 11.64-26 26-26h167c14.36 0 26 11.64 26 26v263Z" />
+    </g>
+  </svg>
+)
+
+const FigmaMark = ({ className, size = 16 }: GlyphProps) => (
+  <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+    <path d="M7 2h5v6H7a3 3 0 1 1 0-6Z" />
+    <path d="M12 2h3a3 3 0 1 1 0 6h-3V2Z" />
+    <path d="M7 8h5v6H7a3 3 0 1 1 0-6Z" />
+    <path d="M12 8h3a3 3 0 1 1 0 6h-3V8Z" />
+    <path d="M7 14h5v3a3 3 0 1 1-5-3Z" />
+  </svg>
+)
+
+const technologyIcons: Record<string, Glyph> = {
   'node.js': SiNodedotjs,
   'express.js': SiExpress,
   laravel: SiLaravel,
+  codeigniter: SiCodeigniter,
   php: SiPhp,
-  'rest apis': FaNetworkWired,
-  'authentication & access control': FaKey,
   python: SiPython,
-  sql: FaDatabase,
-  'power bi': FaChartBar,
-  tableau: FaChartPie,
-  'data modeling': FaProjectDiagram,
-  sarima: FaChartArea,
-  xgboost: FaBrain,
+  sql: Database,
+  'power bi': PowerBiMark,
+  tableau: IoLogoTableau,
+  'data modeling': Workflow,
+  forecasting: TrendingUp,
+  sarima: ChartSpline,
+  xgboost: Brain,
   mysql: SiMysql,
   mariadb: SiMariadb,
   sqlite: SiSqlite,
-  'relational schema design': FaDatabase,
-  'aes-256-gcm': FaShieldAlt,
+  'relational schema design': Table2,
+  encryption: LockKeyhole,
+  'audit logging': ScrollText,
   docker: SiDocker,
-  linux: SiLinux,
   'git / github': SiGithub,
+  git: SiGit,
+  linux: SiLinux,
+  windows: FaWindows,
+  railway: SiRailway,
+  hostinger: SiHostinger,
+  vercel: SiVercel,
+  'xampp / lampp': SiXampp,
+  'basic networking': Network,
   'raspberry pi': SiRaspberrypi,
   arduino: SiArduino,
-  'basic networking': FaNetworkWired,
   javascript: SiJavascript,
   typescript: SiTypescript,
-  java: SiOpenjdk,
+  java: FaJava,
+  'java swing': FaJava,
   'c#': SiSharp,
+  'c++': SiCplusplus,
   react: SiReact,
+  'react native (expo)': SiExpo,
+  'next.js': SiNextdotjs,
+  'tailwind css': SiTailwindcss,
   html: SiHtml5,
   css: SiCss,
+  'rest apis': Webhook,
+  'authentication & access control': KeyRound,
+  'jwt auth': SiJsonwebtokens,
+  bcryptjs: KeyRound,
+  'ai integration': Sparkles,
+  'claude code': SiClaude,
+  opencode: SiOpencode,
+  cursor: SiCursor,
+  figma: FigmaMark,
 }
 
-// These are the same light-surface brand colors used by the source portfolio.
-const technologyColors: Record<string, BrandColor> = {
-  'node.js': { ink: '#278434', glow: '#339933' },
-  'express.js': { ink: '#252525', glow: '#626262' },
-  laravel: { ink: '#D92D20', glow: '#FF2D20' },
-  php: { ink: '#6862A6', glow: '#777BB4' },
-  python: { ink: '#3776AB' },
-  'power bi': { ink: '#7A6200', glow: '#F2C811' },
-  tableau: { ink: '#B85A1B', glow: '#E97627' },
-  mysql: { ink: '#4479A1' },
-  mariadb: { ink: '#003545', glow: '#7AC3D8' },
-  sqlite: { ink: '#0F80CC' },
-  docker: { ink: '#1D7CC2', glow: '#2496ED' },
-  'git / github': { ink: '#24292F', glow: '#636A73' },
-  'raspberry pi': { ink: '#C51D4A' },
-  arduino: { ink: '#00878F' },
-  linux: { ink: '#252525', glow: '#686868' },
-  javascript: { ink: '#8A6D00', glow: '#F7DF1E' },
-  typescript: { ink: '#3178C6' },
-  java: { ink: '#C76E00', glow: '#ED8B00' },
-  'c#': { ink: '#512BD4', glow: '#7C5CFF' },
-  react: { ink: '#0E7C9E', glow: '#61DAFB' },
-  html: { ink: '#C63D1E', glow: '#E34F26' },
-  css: { ink: '#1572B6' },
-}
-
-const labelColors: Record<string, BrandColor> = {
-  'rest apis': { ink: '#59616B' },
-  'authentication & access control': { ink: '#59616B' },
-  sql: { ink: '#59616B' },
-  'data modeling': { ink: '#59616B' },
-  sarima: { ink: '#59616B' },
-  xgboost: { ink: '#59616B' },
-  'relational schema design': { ink: '#59616B' },
-  'aes-256-gcm': { ink: '#59616B' },
-  'basic networking': { ink: '#59616B' },
+function normalize(name: string) {
+  const n = name.toLowerCase().trim()
+  if (n.includes('react native')) return 'react native (expo)'
+  if (n.includes('power bi')) return 'power bi'
+  if (n.includes('tailwind')) return 'tailwind css'
+  if (n.includes('raspberry pi')) return 'raspberry pi'
+  if (n.includes('arduino')) return 'arduino'
+  if (n.includes('java swing')) return 'java swing'
+  if (n.includes('aes') || n.includes('encryption')) return 'encryption'
+  if (n.includes('data model')) return 'data modeling'
+  if (n.includes('relational schema')) return 'relational schema design'
+  if (n.includes('authentication') || n.includes('access control')) return 'authentication & access control'
+  if (n.includes('jwt')) return 'jwt auth'
+  if (n.includes('bcrypt')) return 'bcryptjs'
+  if (n.includes('network')) return 'basic networking'
+  if (n.includes('rest api')) return 'rest apis'
+  if (n.includes('audit')) return 'audit logging'
+  if (n.includes('forecast')) return 'forecasting'
+  if (n.includes('sarima')) return 'sarima'
+  if (n.includes('xgboost')) return 'xgboost'
+  if (n.includes('xampp') || n.includes('lampp')) return 'xampp / lampp'
+  if (n.includes('git')) return 'git / github'
+  if (n.includes('sql') && !/(mysql|mariadb|sqlite)/.test(n)) return 'sql'
+  if (n === 'java') return 'java'
+  if (n === 'c++') return 'c++'
+  if (n === 'c#') return 'c#'
+  if (n === 'html') return 'html'
+  if (n === 'css') return 'css'
+  if (n === 'ai integration') return 'ai integration'
+  return n
 }
 
 export function TechnologyIcon({ name }: { name: string }) {
-  const key = name.toLowerCase()
+  const key = normalize(name)
   const Icon = technologyIcons[key]
-  if (!Icon) return null
-
-  const color = technologyColors[key] ?? labelColors[key]
-  const style = color
-    ? ({ '--technology-ink': color.ink, '--technology-glow': color.glow ?? color.ink } as CSSProperties)
-    : undefined
-
-  return <Icon className="technology-icon" aria-hidden="true" focusable="false" style={style} />
+  if (!Icon) return <span className="technology-icon" data-technology="generic" aria-hidden="true" />
+  return (
+    <span className="technology-icon" data-technology={key} aria-hidden="true">
+      <Icon className="technology-icon__glyph" size={16} focusable="false" />
+    </span>
+  )
 }

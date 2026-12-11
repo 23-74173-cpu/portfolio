@@ -1,44 +1,51 @@
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { usePageMeta } from '../hooks/usePageMeta'
-import { TransitionLink } from '../components/ui/PageTransition'
+import { TransitionLink } from '../components/layout/RouteTransition'
 import { profile, projects, skillGroups } from '../data/portfolio'
+import { Logo } from '../components/ui/Logo'
 
 export function Home() {
   usePageMeta('John Eduard De Villa — Backend, Data Engineering & Analytics', 'Portfolio of John Eduard De Villa: backend systems, data engineering, analytics, and embedded monitoring projects.')
   return <div className="portfolio-page home-page">
     <section className="home-hero wrap">
-      <div className="hero-copy" data-reveal="rise">
-        <p className="eyebrow"><span className="availability-dot" /> Developer / Analyst · Nasugbu, Philippines</p>
-        <h1>I build systems<br />that<em className="headline-italic">make sense</em><br />of complexity.</h1>
-        <p className="hero-lede">Backend development, data engineering, and analytics — grounded in careful database design and useful software.</p>
-        <div className="hero-actions"><TransitionLink to="/projects" className="button">Explore selected work <ArrowUpRight size={16} /></TransitionLink><a href={profile.resume} className="text-link" target="_blank" rel="noreferrer">View résumé ↗</a></div>
-        <a href="#selected-work" className="scroll-cue"><ArrowDown size={14} /> Scroll to explore</a>
+      <div className="hero-copy">
+        <p className="eyebrow">{profile.name}</p>
+        <h1>Backend systems.<br /><span className="heading-detail">Useful data.</span></h1>
+        <p className="hero-lede">I work on backend development, data engineering, and analytics — from relational schemas to offline sensor pipelines.</p>
+        <div className="hero-actions">
+          <TransitionLink to="/projects" className="button">Selected projects <ArrowUpRight size={16} aria-hidden="true" /></TransitionLink>
+          <a href={profile.resume} className="text-link" target="_blank" rel="noopener noreferrer">View résumé <span className="sr-only">(PDF, new tab)</span><span aria-hidden="true">↗</span></a>
+        </div>
+        <a href="#selected-work" className="scroll-cue"><ArrowDown size={14} aria-hidden="true" /> Jump to selected work</a>
       </div>
-      <div className="hero-visual" data-reveal="clip">
-        <div className="hero-index">JEDV <span>· 23°55′ N / 120°38′ E</span></div>
+      <div className="hero-visual">
+        <div className="hero-index"><span className="hero-brand"><Logo /><span className="sr-only">JEDV</span></span><span>Nasugbu / Philippines</span></div>
         <picture>
           <source srcSet="/PixProfilePic.avif" type="image/avif" />
           <source srcSet="/PixProfilePic.webp" type="image/webp" />
-          <img src="/PixProfilePic.png" alt="Monochrome portrait of John Eduard De Villa" fetchPriority="high" />
+          <img src="/PixProfilePic.png" width={840} height={1118} alt="John Eduard De Villa" fetchPriority="high" />
         </picture>
-        <div className="hero-caption"><span>Independent developer</span><span>Est. 2023 / Philippines</span></div>
+        <div className="hero-caption"><span>Developer / Analyst</span><span>BSIT · Business Analytics</span></div>
       </div>
-      <div className="hero-side-note" aria-hidden="true">DESIGN SYSTEMS · DATA PIPELINES · FIELD SOFTWARE</div>
     </section>
 
-    <section className="intro-band wrap" aria-label="Introduction"><span className="section-index">01 / PERSPECTIVE</span><p data-reveal="rise">From the database schema to the sensor at the edge, I care about how the whole system behaves — especially when connectivity is limited, data is sensitive, or the workflow is easy to get wrong.</p><span className="intro-mark" aria-hidden="true">✳</span></section>
+    <section className="intro-band wrap"><h2 className="section-index">Approach</h2><p>From the database schema to the sensor at the edge, I care about how the whole system behaves — especially when connectivity is limited or data is sensitive.</p></section>
 
     <section id="selected-work" className="section-block wrap">
-      <div className="section-heading" data-reveal="rise"><div><span className="section-index">02 / SELECTED WORK</span><h2>Systems with<br /><em>something at stake.</em></h2></div><TransitionLink to="/projects" className="text-link">All projects ↗</TransitionLink></div>
-      <div className="featured-projects" data-reveal="stagger">{projects.slice(0, 3).map((project, index) => <TransitionLink className={`featured-project project-${project.id}`} to={`/projects#${project.id}`} key={project.id}>
-        <div className="project-art"><span className="project-number">0{index + 1} / {project.year}</span><div className="flow-visual">{project.visual.map((node, i) => <span key={node}>{node}{i < project.visual.length - 1 && <i aria-hidden="true">→</i>}</span>)}</div><span className="art-caption">{project.status}</span></div>
-        <div className="featured-copy"><p className="eyebrow">{project.type}</p><h3>{project.title}<ArrowUpRight size={20} /></h3><p>{project.description}</p><span className="project-stack">{project.stack.slice(0, 5).join(' · ')}</span></div>
+      <div className="section-heading"><h2>Selected <span className="heading-detail">projects.</span></h2><TransitionLink to="/projects" className="text-link">All projects <span aria-hidden="true">↗</span></TransitionLink></div>
+      <div className="featured-projects">{projects.slice(0, 3).map((project) => <TransitionLink className="featured-project" to={`/projects#${project.id}`} key={project.id}>
+        <div className="featured-title"><span className="section-index">{project.year} · {project.status}</span><h3>{project.title}<ArrowUpRight size={20} aria-hidden="true" /></h3></div>
+        <div className="featured-copy"><p>{project.description}</p>{project.role ? <span className="featured-role">{project.role}</span> : null}<span className="project-stack">{project.stack.slice(0, 5).join(' · ')}</span></div>
       </TransitionLink>)}</div>
     </section>
 
-    <section className="specialties-section" data-reveal="rise"><div className="wrap specialties-layout"><div><span className="section-index">03 / PRACTICE</span><h2>Engineering<br />from the <em>inside out.</em></h2><p className="body-copy">I like to understand the data and constraints first, then choose a structure that stays understandable as the system grows.</p><TransitionLink to="/experience" className="text-link">Explore experience & skills ↗</TransitionLink></div><div className="specialties-list" data-reveal="stagger">{skillGroups.slice(0, 4).map((group, index) => <article key={group.label}><span>0{index + 1}</span><div><h3>{group.label}</h3><p>{group.items.slice(0, 6).join(' / ')}</p></div></article>)}</div></div></section>
+    <section className="specialties-section">
+      <div className="wrap specialties-layout">
+        <div><h2>Areas of<br /><span className="heading-detail">practice.</span></h2><p className="body-copy">Database design, backend services, and the infrastructure that connects them to useful data.</p><TransitionLink to="/experience" className="text-link">Experience & skills <span aria-hidden="true">↗</span></TransitionLink></div>
+        <div className="specialties-list">{skillGroups.slice(0, 4).map((group) => <article key={group.label}><h3>{group.label}</h3><p>{group.items.slice(0, 6).join(' / ')}</p></article>)}</div>
+      </div>
+    </section>
 
-    <section className="home-education wrap" data-reveal="rise"><span className="section-index">04 / CURRENTLY</span><p>BS Information Technology<br /><strong>Business Analytics</strong></p><span>Batangas State University – ARASOF Nasugbu · 2023—2027</span><TransitionLink to="/about" className="text-link">More about me ↗</TransitionLink></section>
-    <section className="closing-cta wrap" data-reveal="stagger"><p className="eyebrow">Open to thoughtful collaboration</p><h2>Let’s make the<br /><em>important parts</em> work.</h2><div><TransitionLink to="/contact" className="button">Get in touch <ArrowUpRight size={16} /></TransitionLink><span>Backend · data · analytics</span></div></section>
+    <section className="home-education wrap"><h2 className="section-index">Education</h2><p>BS Information Technology<br /><strong>Business Analytics</strong></p><span>Batangas State University – ARASOF Nasugbu · 2023—2027</span><TransitionLink to="/about" className="text-link">More about me <span aria-hidden="true">↗</span></TransitionLink></section>
   </div>
 }

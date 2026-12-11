@@ -2,39 +2,45 @@
 
 > Portfolio of John Eduard De Villa, a full-stack developer in Nasugbu,
 > Batangas, Philippines. Focused on data engineering, backend systems, and IT.
-> 7 systems shipped for 5 clients. Open to opportunities in Japan.
+> Open to opportunities in Japan.
 
 ## What I build
 
-- HILOM EHR: electronic health records, live pilot for a Nasugbu medical
-  center (React, Node.js, Express.js, MySQL, Docker; 28+ tables, JWT auth,
-  AES-256-GCM field-level encryption). Case study:
-  https://jedvportfolio.vercel.app/projects/hilom-ehr
+- HILOM EHR: completed private electronic health records project (React, Node.js,
+  Express.js, MySQL, Docker; 28+ table schema, role-based workflows, audit
+  logging, AES-256-GCM field-level encryption, PII sanitization). Project:
+  https://jedvportfolio.vercel.app/projects#hilom-ehr
 - LayRate: offline poultry-farm egg-production monitoring on Raspberry Pi 5 +
-  Arduino (capstone; SARIMA/XGBoost forecasting in development). Case study:
-  https://jedvportfolio.vercel.app/projects/layrate
+  Arduino Uno R3. One DHT22 and one IR break-beam pair monitor a single egg
+  collection slot; other sections are logged manually. Local Laravel/MySQL
+  application; Python experiments compare SARIMA and XGBoost forecasts.
+  My role: Project Lead & Web Application Developer. Led the team, developed
+  the web application, prepared technical and project documentation, and
+  coordinated team responsibilities. The hardware and forecasting capabilities
+  above describe the completed team system, not sole authorship of every component.
+  Completed capstone: https://jedvportfolio.vercel.app/projects#layrate
 - CHS SC–UIM: committee-based document management and request tracking for the
   College of Health Sciences Student Council (Laravel, PHP, MySQL,
-  JavaScript; in development). Case study:
-  https://jedvportfolio.vercel.app/projects/chs-sc-uim
+  JavaScript; role-based member/admin portals and multi-level approvals).
+  Freelance project: https://jedvportfolio.vercel.app/projects#chs-sc-uim
 - Talent Scout AI: job-matching platform for the Nasugbu job market.
 - HairConnect: AI hairstyle recommendations + barbershop/salon ratings.
-- J&R Photography Studio: booking & scheduling system (live client).
+- J&R Photography Studio: booking & scheduling system.
 - Plant Selling & Management System: Java desktop POS & inventory.
 - Library, Grading & Gym Management Systems: commissioned C# desktop apps.
 - Student Portal: grade management with JasperReports academic documents.
 
 ## Stack
 
-React, React Native (Expo), Next.js, Node.js, Express.js, Laravel,
-CodeIgniter, MySQL, MariaDB, SQLite, Docker, Railway, Vercel, Power BI,
-Tableau, Python (SARIMA, XGBoost).
+Node.js, Express.js, Laravel, PHP, Python, SQL, MySQL, MariaDB, SQLite,
+Docker, Linux, Git/GitHub, Power BI, Tableau, React, TypeScript,
+Raspberry Pi and Arduino. Forecasting methods: SARIMA and XGBoost.
 
 ## Credentials
 
 - PhilNITS IT Passport Examination (IP) — Passed, October 2026. Certificate
   coming soon.
-- Microsoft IT Specialist: Data Analytics; Databases; Device Configuration
+- IT Specialist (Certiport): Data Analytics; Databases; Device Configuration
   and Management (Windows 10).
 - Cisco Networking Academy: CCNA Switching, Routing, and Wireless Essentials;
   AI Fundamentals with IBM SkillsBuild; Data Analytics Essentials;
@@ -43,9 +49,11 @@ Tableau, Python (SARIMA, XGBoost).
 ## Links
 
 - Homepage: https://jedvportfolio.vercel.app/
-- Projects: https://jedvportfolio.vercel.app/#projects
-- Experience: https://jedvportfolio.vercel.app/#experience
-- Certifications: https://jedvportfolio.vercel.app/#certifications
+- Projects: https://jedvportfolio.vercel.app/projects
+- Experience: https://jedvportfolio.vercel.app/experience
+- About: https://jedvportfolio.vercel.app/about
+- Certifications: https://jedvportfolio.vercel.app/about#credentials
+- Contact: https://jedvportfolio.vercel.app/contact
 - Résumé: https://jedvportfolio.vercel.app/resume/Joed_De_Villa_Resume.pdf
 - GitHub: https://github.com/23-74173-cpu
 - LinkedIn: https://www.linkedin.com/in/john-eduard-de-villa-78689935a/

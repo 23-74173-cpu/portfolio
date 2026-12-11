@@ -1,0 +1,40 @@
+{
+  "logo": {
+    "source": "JEDV Futuristic Monochrome Logo.png",
+    "sha256": "61c9d06c3bbc80bab540a806cd19ee421dcf32347f77890e3e92e8a9dbdec102",
+    "sourceDimensions": [
+      2172,
+      724
+    ],
+    "sourceMode": "RGBA",
+    "crop": [
+      448,
+      217,
+      1738,
+      495
+    ],
+    "artworkDimensions": [
+      1290,
+      278
+    ]
+  },
+  "jd": {
+    "source": "Bold JD Monogram Icon.png",
+    "sha256": "5a257f8f656deccb7cc8c6fbb930bafde3370945ab0aa00288fb85d6b5e606ff",
+    "sourceDimensions": [
+      1254,
+      1254
+    ],
+    "sourceMode": "RGB",
+    "crop": [
+      265,
+      444,
+      984,
+      784
+    ],
+    "artworkDimensions": [
+      719,
+      340
+    ]
+  }
+}

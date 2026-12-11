@@ -1,12 +1,44 @@
+import { useState } from 'react'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { certifications, education } from '../data/portfolio'
+import { CertificateModal } from '../components/ui/CertificateModal'
+
+type Certificate = (typeof certifications)[number]
 
 export function About() {
-  usePageMeta('About & Education — John Eduard De Villa', 'Background, education, engineering approach, and verified credentials of John Eduard De Villa.')
+  usePageMeta('About & Education — John Eduard De Villa', 'Background, education, engineering approach, and course certificates of John Eduard De Villa.')
+  const [activeCertificate, setActiveCertificate] = useState<Certificate | null>(null)
   return <div className="portfolio-page inner-page about-page">
-    <header className="page-hero wrap"><span className="section-index">ABOUT / 04</span><h1 data-reveal="clip">Curious about<br /><em>how things work.</em></h1><p data-reveal="rise">I’m John Eduard De Villa, an IT student focused on backend development, data engineering, and analytics. I enjoy turning real constraints into systems people can understand and rely on.</p><div className="page-hero-meta"><span>Nasugbu, Batangas</span><span>Philippines</span><span>BSIT · Business Analytics</span></div></header>
-    <section className="about-statement" data-reveal="rise"><div className="wrap about-statement-grid"><span className="section-index">01 / APPROACH</span><blockquote>“Good engineering starts with understanding what the system has to protect, measure, and keep working.”</blockquote><p>I value clear data models, explicit permissions, useful observability, and practical trade-offs. Whether I’m working with health records or farm sensors, the goal is software that fits its operating context.</p></div></section>
-    <section className="education-section wrap"><div className="subsection-heading" data-reveal="rise"><span className="section-index">02 / EDUCATION</span><h2>Learning, in context.</h2></div><div className="education-list" data-reveal="stagger">{education.map((item) => <article key={item.place}><span>{item.years}</span><div><h3>{item.place}</h3><p>{item.program}</p><small>{item.note}</small></div></article>)}</div></section>
-    <section className="credentials-section" data-reveal="rise"><div className="wrap"><div className="subsection-heading"><span className="section-index">03 / SELECTED CREDENTIALS</span><h2>Learning beyond<br />the syllabus.</h2></div><ul className="credential-list" data-reveal="stagger">{certifications.map((item) => <li key={item.title}><a className="credential-link" href={item.pdf} target="_blank" rel="noreferrer" aria-label={`View ${item.title} certificate (PDF)`}><img src={item.image} alt="" loading="lazy" decoding="async" /><span className="credential-copy"><span className="credential-title">{item.title}</span><span className="credential-action">View certificate PDF ↗</span></span></a></li>)}</ul><p className="credential-note">PhilNITS / ITPEC IT Passport Examination: passed in October 2026; certificate pending.</p></div></section>
+    <header className="page-hero wrap">
+      <h1>John Eduard<br /><span className="heading-detail">De Villa.</span></h1>
+      <p>I’m an IT student in Nasugbu, Batangas, focused on backend development, data engineering, and analytics.</p>
+    </header>
+    <section className="about-statement">
+      <div className="wrap about-statement-grid">
+        <span className="section-index">Approach</span>
+        <h2>Understand the data.<br /><span className="heading-detail">Design around its constraints.</span></h2>
+        <p>I value clear data models, explicit permissions, and practical trade-offs. Working with health records and farm sensors has made those concerns central to how I build software.</p>
+      </div>
+    </section>
+    <section className="education-section wrap">
+      <div className="subsection-heading"><span className="section-index">Education</span><h2>Academic background</h2></div>
+      <div className="education-list">{education.map((item) => <article key={item.place}>
+        <span>{item.years}</span>
+        <div><h3>{item.place}</h3><p>{item.program}</p><small>{item.note}</small></div>
+      </article>)}</div>
+    </section>
+    <section id="credentials" className="credentials-section">
+      <div className="wrap">
+        <div className="subsection-heading"><span className="section-index">Credentials</span><h2>Courses & certifications</h2></div>
+        <ul className="credential-list" role="list">{certifications.map((item) => <li key={item.title}>
+          <button type="button" className="credential-link" aria-haspopup="dialog" onClick={() => setActiveCertificate(item)}>
+            <img src={item.image} width={item.width} height={item.height} alt="" loading="lazy" decoding="async" />
+            <span className="credential-copy"><span className="credential-title">{item.title}</span><span className="credential-issuer">{item.issuer}</span><span className="credential-action">View certificate <span aria-hidden="true">↗</span></span></span>
+          </button>
+        </li>)}</ul>
+        <p className="credential-note">PhilNITS / ITPEC IT Passport Examination: passed in October 2026; certificate pending.</p>
+      </div>
+    </section>
+    <CertificateModal certificate={activeCertificate} onClose={() => setActiveCertificate(null)} />
   </div>
 }
