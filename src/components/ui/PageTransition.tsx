@@ -10,6 +10,7 @@ import {
 import { useLocation, useNavigate } from 'react-router-dom'
 import { gsap, scrollToElement, scrollToTop } from '../../lib/gsap'
 import { useReducedMotion } from '../../hooks/useMedia'
+import { LogoMark } from './Logo'
 
 interface TransitionCtx {
   go: (to: string) => void
@@ -129,8 +130,8 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
           <div className="pt-panel" key={i} />
         ))}
         <div className="pt-label" ref={labelRef}>
-          <span className="transition-mark" aria-hidden="true">JEDV</span>
-          <span>John Eduard De Villa — changing page</span>
+          <LogoMark size={44} className="transition-logo" variant="inverse" />
+          <span>JEDV / NEXT PAGE</span>
         </div>
       </div>
     </Ctx.Provider>

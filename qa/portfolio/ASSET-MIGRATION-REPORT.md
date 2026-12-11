@@ -12,7 +12,7 @@ The original project was inspected across `public/`, `src/`, `src/components/`, 
 
 | Asset | Original location | New location | Status |
 |---|---|---|---|
-| JEDV personal mark (J in framed tile) | `public/jedv-mark.svg` | `public/jedv-mark.svg` | Reused byte-identically in navbar, favicon, and social preview; this was the mark named by the original page's favicon metadata. |
+| JEDV personal mark (J in framed tile) | `public/jedv-mark.svg` | `public/jedv-mark.svg`; `src/components/ui/Logo.tsx` | Source SVG is byte-identical and remains the favicon/social asset. The navbar and page curtain draw its same geometry inline so the curtain can use a reversed palette. |
 | Portrait, AVIF | `public/PixProfilePic.avif` | `public/PixProfilePic.avif` | Reused byte-identically; preferred source in the responsive `<picture>`. |
 | Portrait, WebP | `public/PixProfilePic.webp` | `public/PixProfilePic.webp` | Reused byte-identically as the responsive fallback. |
 | Portrait, PNG | `public/PixProfilePic.png` | `public/PixProfilePic.png` | Reused byte-identically as the final fallback. |
@@ -46,7 +46,7 @@ The technology item labels remain visible. Pointer hover is limited to hover-cap
 
 ## Existing logo review
 
-The source JEDV mark is a bold J letterform inside a square frame, with a small lime dot. It is legible as a J at navbar/favicon scale, works as a one-color silhouette except for its intentional accent dot, and suits a compact framed navbar mark. The square tile and high contrast work at 32 px; at 16 px the J and dot are still visible, while the tiny internal frame inset loses some separation. It is less suitable as a full social-preview lockup by itself, so the new preview pairs it with the full name and focus text.
+The source JEDV mark is a bold J letterform inside a square frame, with a small lime dot. It is legible as a J at navbar/favicon scale, works as a one-color silhouette except for its intentional accent dot, and suits a compact framed navbar mark. The square tile and high contrast work at 32 px; at 16 px the J and dot are still visible, while the tiny internal frame inset loses some separation. It is less suitable as a full social-preview lockup by itself, so the new preview pairs it with the full name and focus text. The page curtain uses an inverse ivory-tile/dark-J version with the same lime accent against charcoal panels.
 
 The SVG passed the logo skill's structural audit at 99/100. The SVG's title says “JEDV” while its visible mark is the letter J; that is a minor naming mismatch, not a reason to replace the owned mark. The new project's former inline N-shaped glyph and separate JD text favicon were inconsistent with the original identity; the original mark now replaces both. No new logo was designed or implemented.
 
@@ -78,4 +78,4 @@ Vite's production output includes the portrait formats, all 12 credential scans 
 - Original JEDV SVG: `svg_audit.py` scored 99/100. Rendered and reviewed at 16, 24, and 32 px; no redesign was warranted.
 - Social preview: reviewed the generated PNG at 1200×630; it displays the original mark and verified portfolio identity without the source PNG's unverified count claims.
 
-Screenshots: `qa/portfolio/experience-brand-desktop.png`, `qa/portfolio/experience-brand-mobile.png`, and `qa/portfolio/experience-brand-hover.png`. Full route captures and test detail are in `qa/portfolio/` and `qa/portfolio/report.json`.
+Screenshots: `qa/portfolio/experience-brand-desktop.png`, `qa/portfolio/experience-brand-mobile.png`, `qa/portfolio/experience-brand-hover.png`, and `qa/portfolio/page-transition-brand.png`. Full route captures and test detail are in `qa/portfolio/` and `qa/portfolio/report.json`.

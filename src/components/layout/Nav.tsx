@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { TransitionLink } from '../ui/PageTransition'
+import { LogoMark } from '../ui/Logo'
 
 const links = [
   { to: '/projects', label: 'Projects' },
@@ -24,7 +25,7 @@ export function Nav() {
   }, [open])
   return <header className="site-nav">
     <div className="nav-inner wrap">
-      <TransitionLink to="/" className="wordmark" aria-label="John Eduard De Villa, home"><img className="wordmark-mark" src="/jedv-mark.svg" alt="" width="32" height="32" /><span className="wordmark-copy"><span>JEDV</span><small>Portfolio / 2026</small></span></TransitionLink>
+      <TransitionLink to="/" className="wordmark" aria-label="John Eduard De Villa, home"><LogoMark size={32} className="wordmark-mark" /><span className="wordmark-copy"><span>JEDV</span><small>Portfolio / 2026</small></span></TransitionLink>
       <nav id="primary-navigation" className={`nav-links ${open ? 'is-open' : ''}`} aria-label="Primary">
         {links.map((item) => <TransitionLink key={item.to} to={item.to} aria-current={pathname === item.to ? 'page' : undefined} onClick={() => setOpen(false)}>{item.label}</TransitionLink>)}
       </nav>
