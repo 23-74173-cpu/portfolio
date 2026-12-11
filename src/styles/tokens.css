@@ -1,0 +1,89 @@
+/* ============================================================
+   NEXORA — design tokens
+   ============================================================ */
+:root {
+  /* Grounds */
+  --bg: #080907;
+  --bg-raised: #0d0f0c;
+  --bg-sunken: #050604;
+  --bone: #edeae1;
+  --bone-raised: #f4f2eb;
+  --bone-sunken: #e2dfd5;
+
+  /* Ink */
+  --ink: #f3f1e9;
+  --ink-soft: #cfcec4;
+  --muted: #93968c;
+  --faint: #666a61;
+  --bone-ink: #14150f;
+  --bone-soft: #3e4038;
+  --bone-muted: #6a6c62;
+
+  /* Signal */
+  --accent: #d3f36a;
+  --accent-dim: #a9c456;
+  --accent-ink: #0b0c08;
+  --coral: #f2795c;
+  --amber: #eba45e;
+  --mint: #74dfb8;
+  --peri: #a9b8ff;
+
+  /* Lines */
+  --line: rgba(243, 241, 233, 0.12);
+  --line-soft: rgba(243, 241, 233, 0.07);
+  --line-strong: rgba(243, 241, 233, 0.26);
+  --line-dark: rgba(20, 21, 15, 0.14);
+  --line-dark-soft: rgba(20, 21, 15, 0.08);
+  --line-dark-strong: rgba(20, 21, 15, 0.3);
+
+  /* Type */
+  --sans: 'Instrument Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+  /* Measure */
+  --container: 1520px;
+  --gutter: clamp(20px, 4.2vw, 64px);
+  --section-y: clamp(96px, 13vw, 190px);
+  --nav-h: 76px;
+
+  /* Radii — deliberately restrained */
+  --r-xs: 2px;
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+
+  /* Elevation */
+  --shadow-soft: 0 1px 0 rgba(243, 241, 233, 0.06) inset,
+    0 24px 60px -30px rgba(0, 0, 0, 0.6);
+  --shadow-deep: 0 40px 120px -40px rgba(0, 0, 0, 0.7);
+
+  color-scheme: dark;
+}
+
+/* Light chapter ("gate") */
+.gate-light {
+  --bg: #edeae1;
+  --bg-raised: #f4f2eb;
+  --bg-sunken: #e2dfd5;
+  --ink: #14150f;
+  --ink-soft: #3e4038;
+  --muted: #66685e;
+  --faint: #8c8e83;
+  --line: rgba(20, 21, 15, 0.14);
+  --line-soft: rgba(20, 21, 15, 0.08);
+  --line-strong: rgba(20, 21, 15, 0.3);
+  --accent: #5a671f;
+  --accent-dim: #4c571a;
+  --accent-ink: #f3f1e9;
+  color-scheme: light;
+}
+.gate-light .eyebrow::before {
+  background: #5a671f;
+  box-shadow: 0 0 0 3px rgba(90, 103, 31, 0.12);
+}

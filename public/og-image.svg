@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#20211e"/>
+  <path d="M0 468H1200M810 0V630" stroke="#77796f" stroke-opacity=".42"/>
+  <g fill="none" stroke="#a9ad9e" stroke-opacity=".4"><path d="M840 96h270v438H840z"/><path d="M865 121h220v388H865z"/><path d="M840 184h270M840 420h270"/></g>
+  <text x="90" y="102" fill="#c4c6bb" font-family="monospace" font-size="20" letter-spacing="4">JEDV / PORTFOLIO</text>
+  <text x="86" y="285" fill="#f1f0eb" font-family="Arial,sans-serif" font-size="86" font-weight="500" letter-spacing="-6">John Eduard</text>
+  <text x="86" y="375" fill="#f1f0eb" font-family="Arial,sans-serif" font-size="86" font-weight="500" letter-spacing="-6">De Villa</text>
+  <text x="92" y="520" fill="#c4c6bb" font-family="monospace" font-size="18" letter-spacing="3">BACKEND · DATA ENGINEERING · ANALYTICS</text>
+  <g fill="#c4c6bb" font-family="monospace" font-size="13" letter-spacing="2"><text x="872" y="160">SYSTEMS</text><text x="872" y="397">SIGNALS</text><text x="872" y="488">NASUGBU / PH</text></g>
+  <circle cx="1084" cy="150" r="5" fill="#a4ae8a"/>
+</svg>

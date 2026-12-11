@@ -1,0 +1,107 @@
+/* Page-level shared styles */
+#main {
+  position: relative;
+  outline: none;
+}
+
+.not-found {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: var(--nav-h);
+}
+.not-found .display {
+  max-width: 16ch;
+  margin: 24px 0 28px;
+}
+.not-found .lede {
+  margin-bottom: 36px;
+}
+.not-found .mono {
+  color: var(--accent);
+}
+
+/* Back to top */
+.back-to-top {
+  flex: none;
+}
+
+/* Footer social text glyphs */
+.footer__social a {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Focus target for main shouldn't draw a page-wide ring */
+#main:focus {
+  outline: none;
+}
+
+/* Generic page hero helpers */
+.page-hero {
+  padding-top: calc(var(--nav-h) + clamp(56px, 9vw, 120px));
+  padding-bottom: clamp(48px, 7vw, 96px);
+  position: relative;
+}
+
+.page-hero__kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: clamp(48px, 7vw, 92px);
+}
+
+.page-hero__title {
+  max-width: 17ch;
+}
+
+.page-hero__foot {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(28px, 5vw, 80px);
+  align-items: end;
+  margin-top: clamp(32px, 5vw, 64px);
+}
+@media (max-width: 900px) {
+  .page-hero__foot {
+    grid-template-columns: 1fr;
+  }
+  .page-hero__kicker {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+
+/* Section number rail */
+.index-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.index-rail__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.index-rail__item::before {
+  content: '';
+  width: 14px;
+  height: 1px;
+  background: var(--line-strong);
+}
+.index-rail__item.is-active {
+  color: var(--accent);
+}
+.index-rail__item.is-active::before {
+  background: var(--accent);
+}
