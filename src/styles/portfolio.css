@@ -443,7 +443,7 @@
   .nav-toggle:hover:not(:focus-visible) { background-color: color-mix(in srgb, var(--ink) 6%, var(--paper)); }
   .nav-cta:hover .nav-cta-label::after { transform: scaleX(1); }
   .nav-links.is-open a:hover:not(:focus-visible) .nav-link-arrow { opacity: 1; transform: none; }
-  .nav-links.is-open a:hover .nav-link-label::after { transform: scaleX(1); }
+  .nav-links a:hover .nav-link-label::after { transform: scaleX(1); }
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   .nav-cta-label::after { transition: transform 200ms var(--ease-out); }
@@ -496,7 +496,7 @@
   .nav-cta:hover .nav-cta-label::after { transform: scaleX(1); }
   .nav-cta:active, .nav-toggle:active { transform: none; }
   .nav-link-label::after, .nav-link-arrow, .nav-toggle-lines i { transition: none; }
-  .nav-links.is-open a:hover .nav-link-label::after { transform: scaleX(1); }
+  .nav-links a:hover .nav-link-label::after { transform: scaleX(1); }
   .featured-project:hover h3 svg, .credential-link:hover img { transform: none; }
 }
 @media (pointer: coarse) {
