@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { TransitionLink } from './RouteTransition'
-import { Menu, X } from 'lucide-react'
 import { Logo } from '../ui/Logo'
 
 const links = [
@@ -36,12 +35,12 @@ export function Nav() {
         <small>Developer portfolio</small>
       </TransitionLink>
       <button ref={toggle} className="nav-toggle" type="button" aria-expanded={open} aria-controls="primary-navigation" aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpenAt(open ? null : key)}>
-        {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+        <span className={`nav-toggle-lines${open ? ' is-open' : ''}`} aria-hidden="true"><i /><i /><i /></span>
       </button>
       <nav id="primary-navigation" className={`nav-links ${open ? 'is-open' : ''}`} aria-label="Primary">
-        {links.map((item) => <TransitionLink key={item.to} to={item.to} aria-current={pathname === item.to ? 'page' : undefined} onClick={() => setOpenAt(null)}>{item.label}</TransitionLink>)}
+        {links.map((item) => <TransitionLink key={item.to} to={item.to} aria-current={pathname === item.to ? 'page' : undefined} onClick={() => setOpenAt(null)}><span className="nav-link-label">{item.label}</span><span className="nav-link-arrow" aria-hidden="true">↗</span></TransitionLink>)}
       </nav>
-      <TransitionLink to="/contact" className="nav-cta">Get in touch <span aria-hidden="true">↗</span></TransitionLink>
+      <TransitionLink to="/contact" className="nav-cta"><span className="nav-cta-label">Get in touch</span><span className="nav-cta-arrow" aria-hidden="true">↗</span></TransitionLink>
     </div>
   </header>
 }
