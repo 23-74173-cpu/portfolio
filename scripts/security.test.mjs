@@ -69,10 +69,10 @@ test('built artifact does not publish env files, source maps or recognizable cre
 
 test('initial HTML contains absolute production home canonical and social URLs', async () => {
   const html = await readFile('dist/index.html', 'utf8')
-  assert.match(html, /<link rel="canonical" href="https:\/\/jedvportfolio\.vercel\.app\/"/)
-  assert.match(html, /property="og:url" content="https:\/\/jedvportfolio\.vercel\.app\/"/)
-  assert.match(html, /property="og:image" content="https:\/\/jedvportfolio\.vercel\.app\/og-image\.png"/)
-  assert.match(html, /name="twitter:image" content="https:\/\/jedvportfolio\.vercel\.app\/og-image\.png"/)
+  assert.match(html, /<link rel="canonical" href="https:\/\/jedv\.vercel\.app\/"/)
+  assert.match(html, /property="og:url" content="https:\/\/jedv\.vercel\.app\/"/)
+  assert.match(html, /property="og:image" content="https:\/\/jedv\.vercel\.app\/og-image\.png"/)
+  assert.match(html, /name="twitter:image" content="https:\/\/jedv\.vercel\.app\/og-image\.png"/)
   const title = html.match(/<title>(.*?)<\/title>/)?.[1].replaceAll('&amp;', '&')
   const ogTitle = html.match(/property="og:title" content="([^"]+)"/)?.[1]
   const twitterTitle = html.match(/name="twitter:title" content="([^"]+)"/)?.[1]
@@ -88,11 +88,11 @@ test('initial HTML contains absolute production home canonical and social URLs',
 test('sitemap advertises the five actual routes, not nonexistent project pages', async () => {
   const sitemap = await readFile('public/sitemap.xml', 'utf8')
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => new URL(match[1]))
-  assert.ok(locations.every((url) => url.origin === 'https://jedvportfolio.vercel.app'))
+  assert.ok(locations.every((url) => url.origin === 'https://jedv.vercel.app'))
   const paths = locations.map((url) => url.pathname).sort()
   assert.deepEqual(paths, ['/', '/about', '/contact', '/experience', '/projects'])
   const robots = await readFile('public/robots.txt', 'utf8')
-  assert.match(robots, /^Sitemap: https:\/\/jedvportfolio\.vercel\.app\/sitemap\.xml$/m)
+  assert.match(robots, /^Sitemap: https:\/\/jedv\.vercel\.app\/sitemap\.xml$/m)
 })
 
 test('machine-readable copy does not repeat unsupported deployment or client metrics', async () => {
@@ -101,8 +101,8 @@ test('machine-readable copy does not repeat unsupported deployment or client met
   assert.match(content, /HILOM EHR: completed private/i)
   assert.match(content, /Completed capstone:/)
   assert.match(content, /Raspberry Pi 5/)
-  const siteUrls = [...content.matchAll(/https:\/\/jedvportfolio\.vercel\.app[^\s)]+/g)].map((match) => new URL(match[0]))
-  assert.ok(siteUrls.length > 0 && siteUrls.every((url) => url.origin === 'https://jedvportfolio.vercel.app'))
+  const siteUrls = [...content.matchAll(/https:\/\/jedv\.vercel\.app[^\s)]+/g)].map((match) => new URL(match[0]))
+  assert.ok(siteUrls.length > 0 && siteUrls.every((url) => url.origin === 'https://jedv.vercel.app'))
 })
 
 test('history scan reports env paths even when a public file already supplied the same blob', () => {

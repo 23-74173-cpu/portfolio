@@ -76,7 +76,7 @@ Production source maps are explicitly disabled and absent from `dist/`. Vite dev
 
 ## Owner decisions and deployment follow-up
 
-1. **Production origin confirmed by owner:** `https://jedvportfolio.vercel.app`. The sitemap, robots reference, initial canonical, Open Graph URL/image and route-specific client metadata use this origin.
+1. **Production origin:** `https://jedv.vercel.app` is the official owner-designated domain (Phase D). The sitemap, robots reference, initial canonical, Open Graph URL/image and route-specific client metadata use this origin.
 2. **Preview hosting remains unverified.** In an authorized Vercel preview, verify TLS/redirects, the six headers, route refreshes, missing-asset 404s, WebP MIME types/caching and that certificate `.pdf`/`.jpg` paths are absent. The local preview now returns 404 for those originals. The repository contains no `.vercel` project link and the Vercel CLI identity check could not complete. Publish only `dist/`.
    Vercel documents long-lived immutable caching for hashed build assets and no default cache for files in `public/`; no custom cache header was added for mutable, unversioned PDFs or public assets. See [Vercel Cache-Control guidance](https://vercel.com/docs/caching/cache-control-headers). Actual response headers still require preview verification.
 3. **Public GitHub history contains all originals.** The configured `origin` is `https://github.com/23-74173-cpu/portfolio.git`; GitHub's API confirmed the repository is public, remote `main` points at `1be068e`, and commit `47d9694` contains all 12 JPG **and** all 12 PDF paths. The uncommitted local removals do not alter GitHub. No history rewrite or push was performed. A normal deletion commit would remove them from the branch tip but not prior commits; removing historical copies would require separately authorized history rewriting. The owner-only cleanup plan is in `QA_REPORT.md`.
@@ -122,7 +122,7 @@ Applied only after the branding, restored page transition and motion changes wer
 - All 24 certificate originals (12 PDFs + 12 JPGs) are **not** in the working tree, production build or HTTP output: `/certs/*.pdf` and `/certs/*.jpg` return **404** from the production preview, including nonexistent names, rather than the SPA shell. They remain byte-for-byte in owner-only storage (`~/.local/share/jedvportfolio-private/`, `700`/`600`, 24 files, SHA-256 matched to `HEAD`).
 - The public certificate surface is 12 sanitized 1280px WebP previews (596,230 bytes total) with the redactions and metadata handling described above. The résumé PDF remains public as approved. No credential values are printed here.
 - **Historical exposure is real:** `git cat-file -e HEAD:public/certs/its-data-analytics.jpg` and the corresponding PDF both succeed, and commit `47d9694` introduced all 24 paths. A normal deletion commit does not remove them from prior commits. Purging history requires separate owner authorization; none was given.
-- A read-only probe of `https://jedvportfolio.vercel.app` returned **503 text/plain** for `/about` and all certificate paths during this audit, so live exposure/netlification remains inconclusive rather than confirmed.
+- **Historical probe:** the prior configured production host returned 503 during the earlier audit. Phase D separately verified the official `https://jedv.vercel.app` host and its certificate-path responses.
 
 ### Residual security/privacy decisions
 

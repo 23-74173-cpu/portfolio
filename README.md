@@ -4,6 +4,8 @@
 
 A responsive five-page portfolio presenting work in backend development, data engineering, analytics, and embedded systems. Built with React 19, strict TypeScript, Vite, and React Router. Navigation keeps native scrolling, focus and history behaviour. The owner-approved five-panel page transition uses the View Transitions API with a CSS fallback and a reduced-motion fade; it covers the viewport only for the short route-change sweep and never blocks the destination content.
 
+Production: <https://jedv.vercel.app>
+
 ## Run locally
 
 ```sh

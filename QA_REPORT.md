@@ -44,7 +44,7 @@ npm run preview -- --host 127.0.0.1 --port 4173
 
 ## Release-final owner-approved changes
 
-The owner-confirmed domain is `https://jedvportfolio.vercel.app`. The initial HTML now serves absolute homepage canonical/Open Graph/Twitter URLs and matching homepage title/description. The existing page metadata hook updates canonical URL, `og:url`, Open Graph/Twitter title and description for each of the five routes; the 404 view is `noindex`. Crawlers that do not execute JavaScript receive the homepage shell metadata for inner routes. This limitation is documented; no framework migration or metadata dependency was added.
+The official production domain is `https://jedv.vercel.app`. The initial HTML now serves absolute homepage canonical/Open Graph/Twitter URLs and matching homepage title/description. The existing page metadata hook updates canonical URL, `og:url`, Open Graph/Twitter title and description for each of the five routes; the 404 view is `noindex`. Crawlers that do not execute JavaScript receive the homepage shell metadata for inner routes. This limitation is documented; no framework migration or metadata dependency was added.
 
 LayRate is shown as a completed capstone on Raspberry Pi 5; HILOM EHR is shown as a completed private project. Technical claims were retained without adding deployment, adoption or outcome metrics. The résumé remains unchanged: it says Raspberry Pi 4 and deployed/completed for LayRate, describes HILOM as under development toward sale-readiness, and labels the Certiport credential as Microsoft Certified. No editable résumé source is present.
 
@@ -259,7 +259,7 @@ No rewrite or force-push was performed. The public remote `https://github.com/23
 - **History:** authorize or decline the rewrite above. Until then the privacy requirement is met for the working tree and next deployment, but **not** for the existing public repository history.
 - **Résumé:** the PDF still says Raspberry Pi 4, describes LayRate as deployed/completed, describes HILOM as under development, and labels IT Specialist credentials as Microsoft. No editable source was supplied and the PDF was not altered.
 - **WebKit/live host:** Ubuntu host lacks `libicu74`; no system package changes were made. Vercel headers, 404s, caching and TLS need an authorized preview.
-- **Live probe:** `https://jedvportfolio.vercel.app` returned 503 (text/plain) for `/about` and all certificate probes, so live behavior is inconclusive rather than passing.
+- **Historical live probe:** Before the official-domain switch, the then-configured host returned HTTP 503 for `/about` and certificate probes. This is superseded by the Phase D results for the official domain.
 
 ### Verdict
 
@@ -513,14 +513,14 @@ The explicit lease fails if GitHub main has advanced; stop and reconcile rather 
 
 | Setting | Required value | Current confirmation |
 | --- | --- | --- |
-| Project | `jedvportfolio` | Owner-specified; dashboard not accessible/confirmed from this checkout |
+| Project | `jedv` | Existing owner-designated Vercel project; Phase D Git integration status verified |
 | Framework | Vite (`vite`) | Pinned in `vercel.json` |
 | Root directory | `./` (repository root) | Correct source root; dashboard setting must be confirmed |
 | Build | `npm run build` | Pinned; includes verified public-calendar `prebuild` |
 | Install | `npm ci` | Set explicitly in Vercel project settings; **not pinned in the current JSON** |
 | Output | `dist` | Pinned in `vercel.json` |
 | Required environment variables | **None** | No app/build credential/env reads; no GitHub token required |
-| Canonical domain | `https://jedvportfolio.vercel.app` | Confirmed in source/HTML/sitemap; actual domain assignment must be confirmed in dashboard |
+| Canonical domain | `https://jedv.vercel.app` | Official owner-designated production host; live HTTPS and route responses verified in Phase D |
 | Node | Recommend `24.x`; implementation needs ≥22.18 | Native TS stripping is used by the build-time calendar validator; confirm the build runtime |
 
 No `.vercel` link exists, which does **not** prove that Git integration is absent. No dashboard settings, environment values, domain assignments or deploy controls were changed. Configure/confirm the table during the authorized deployment; `npm ci` is a dashboard override unless separately approved as a repository config change. Vercel documents supported Node 24.x and install-command overrides.

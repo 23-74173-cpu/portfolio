@@ -45,7 +45,7 @@ The editable social-card master is `design-exploration/brand/social-preview.html
 - The footer uses the white wordmark and a named homepage link. The small homepage portrait caption uses the black artwork; portrait cropping rules now apply only to portrait images.
 - The already-restored five-panel route curtain uses the white wordmark instead of typed JEDV text. Git reference reviewed: `1be068e:src/components/ui/PageTransition.tsx`. The removed GSAP implementation was not reintroduced.
 - `index.html` declares the ICO, three PNG sizes, and Apple icon without the old SVG favicon declaration.
-- The social card retains the charcoal composition, verified name/focus/location, and confirmed domain, `https://jedvportfolio.vercel.app`. Open Graph/Twitter images use the existing absolute `/og-image.png` URL and updated image alt metadata. Existing per-route canonicals/titles/descriptions remain intact.
+- The social card retains the charcoal composition, verified name/focus/location, and official production domain, `https://jedv.vercel.app`. Open Graph/Twitter images use the existing absolute `/og-image.png` URL and updated image alt metadata. Existing per-route canonicals/titles/descriptions remain intact.
 - Removed obsolete production `public/jedv-mark.svg` and `public/og-image.svg` after preserving them in `qa/brand-integration/before/`. The old inline framed-J geometry, accent dot, and per-route brand rotation are no longer in application code.
 - No existing manifest or structured-data logo block was present. None was invented. Historical QA reports and non-production concept files retain historical references intentionally.
 

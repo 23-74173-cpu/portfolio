@@ -9,7 +9,7 @@
 - HILOM EHR: completed private electronic health records project (React, Node.js,
   Express.js, MySQL, Docker; 28+ table schema, role-based workflows, audit
   logging, AES-256-GCM field-level encryption, PII sanitization). Project:
-  https://jedvportfolio.vercel.app/projects#hilom-ehr
+  https://jedv.vercel.app/projects#hilom-ehr
 - LayRate: offline poultry-farm egg-production monitoring on Raspberry Pi 5 +
   Arduino Uno R3. One DHT22 and one IR break-beam pair monitor a single egg
   collection slot; other sections are logged manually. Local Laravel/MySQL
@@ -18,11 +18,11 @@
   the web application, prepared technical and project documentation, and
   coordinated team responsibilities. The hardware and forecasting capabilities
   above describe the completed team system, not sole authorship of every component.
-  Completed capstone: https://jedvportfolio.vercel.app/projects#layrate
+  Completed capstone: https://jedv.vercel.app/projects#layrate
 - CHS SC–UIM: committee-based document management and request tracking for the
   College of Health Sciences Student Council (Laravel, PHP, MySQL,
   JavaScript; role-based member/admin portals and multi-level approvals).
-  Freelance project: https://jedvportfolio.vercel.app/projects#chs-sc-uim
+  Freelance project: https://jedv.vercel.app/projects#chs-sc-uim
 - Talent Scout AI: job-matching platform for the Nasugbu job market.
 - HairConnect: AI hairstyle recommendations + barbershop/salon ratings.
 - J&R Photography Studio: booking & scheduling system.
@@ -48,13 +48,13 @@ Raspberry Pi and Arduino. Forecasting methods: SARIMA and XGBoost.
 
 ## Links
 
-- Homepage: https://jedvportfolio.vercel.app/
-- Projects: https://jedvportfolio.vercel.app/projects
-- Experience: https://jedvportfolio.vercel.app/experience
-- About: https://jedvportfolio.vercel.app/about
-- Certifications: https://jedvportfolio.vercel.app/about#credentials
-- Contact: https://jedvportfolio.vercel.app/contact
-- Résumé: https://jedvportfolio.vercel.app/resume/Joed_De_Villa_Resume.pdf
+- Homepage: https://jedv.vercel.app/
+- Projects: https://jedv.vercel.app/projects
+- Experience: https://jedv.vercel.app/experience
+- About: https://jedv.vercel.app/about
+- Certifications: https://jedv.vercel.app/about#credentials
+- Contact: https://jedv.vercel.app/contact
+- Résumé: https://jedv.vercel.app/resume/Joed_De_Villa_Resume.pdf
 - GitHub: https://github.com/23-74173-cpu
 - LinkedIn: https://www.linkedin.com/in/john-eduard-de-villa-78689935a/
 - Email: johneduarddevilla09@gmail.com

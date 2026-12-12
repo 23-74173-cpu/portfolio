@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jedvportfolio.vercel.app/sitemap.xml
+Sitemap: https://jedv.vercel.app/sitemap.xml

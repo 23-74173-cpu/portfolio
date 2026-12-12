@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
-const productionOrigin = 'https://jedvportfolio.vercel.app'
+const productionOrigin = 'https://jedv.vercel.app'
 
 function setMeta(name: string, content: string, property = false) {
   const selector = property ? `meta[property="${name}"]` : `meta[name="${name}"]`
