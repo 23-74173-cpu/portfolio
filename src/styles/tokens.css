@@ -24,7 +24,23 @@
   --motion-fast: 120ms;
   --motion-standard: 200ms;
   --motion-page: 360ms;
-  --motion-panels: 420ms;
-  --motion-stagger: 24ms;
   --motion-distance-sm: 8px;
+  /* Shared Editorial Pixel language for the portrait, static fields, groups, and route veil. */
+  --pixel-cell-size: 16px;
+  --pixel-dither-density: .5;
+  --pixel-pattern-opacity: .22;
+  --pixel-contrast: 1.08;
+  --pixel-reveal-duration: 520ms;
+  --pixel-reveal-max-frame-gap: 100ms;
+  --pixel-reveal-distance: 6px;
+  --pixel-group-duration: 240ms;
+  --pixel-stagger: 24ms;
+  --pixel-stagger-max: 72ms;
+  --pixel-transition-duration: 280ms;
+  --pixel-transition-cell-min: 13px;
+  --pixel-transition-cell-max: 28px;
+  --pixel-transition-cell-ratio: .019;
+  --pixel-transition-cell-window: 30ms;
+  --pixel-transition-drift: .08;
+  --pixel-ease: var(--ease-out);
 }

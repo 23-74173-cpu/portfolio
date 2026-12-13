@@ -1,11 +1,15 @@
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { useRef } from 'react'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { TransitionLink } from '../components/layout/RouteTransition'
 import { profile, projects, skillGroups } from '../data/portfolio'
 import { Logo } from '../components/ui/Logo'
+import { DitherField } from '../components/ui/DitherField'
+import { PixelPortrait } from '../components/ui/PixelPortrait'
 
 export function Home() {
   usePageMeta('John Eduard De Villa — Backend, Data Engineering & Analytics', 'Portfolio of John Eduard De Villa: backend systems, data engineering, analytics, and embedded monitoring projects.')
+  const portraitRef = useRef<HTMLImageElement>(null)
   return <div className="portfolio-page home-page">
     <section className="home-hero wrap">
       <div className="hero-copy">
@@ -20,12 +24,16 @@ export function Home() {
       </div>
       <div className="hero-visual">
         <div className="hero-index"><span className="hero-brand"><Logo /><span className="sr-only">JEDV</span></span><span>Nasugbu / Philippines</span></div>
-        <picture>
-          <source srcSet="/PixProfilePic.avif" type="image/avif" />
-          <source srcSet="/PixProfilePic.webp" type="image/webp" />
-          <img src="/PixProfilePic.png" width={840} height={1118} alt="John Eduard De Villa" fetchPriority="high" />
-        </picture>
+        <div className="hero-portrait-frame">
+          <picture>
+            <source srcSet="/PixProfilePic.avif" type="image/avif" />
+            <source srcSet="/PixProfilePic.webp" type="image/webp" />
+            <img ref={portraitRef} src="/PixProfilePic.png" width={840} height={1118} alt="John Eduard De Villa" fetchPriority="high" />
+          </picture>
+          <PixelPortrait imageRef={portraitRef} />
+        </div>
         <div className="hero-caption"><span>Developer / Analyst</span><span>BSIT · Business Analytics</span></div>
+        <div className="hero-dither" aria-hidden="true"><DitherField cells={26} rows={4} /></div>
       </div>
     </section>
 

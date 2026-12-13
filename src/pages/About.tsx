@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { certifications, education } from '../data/portfolio'
 import { CertificateModal } from '../components/ui/CertificateModal'
+import { DitherField } from '../components/ui/DitherField'
 
 type Certificate = (typeof certifications)[number]
 
@@ -12,6 +13,7 @@ export function About() {
     <header className="page-hero wrap">
       <h1>John Eduard<br /><span className="heading-detail">De Villa.</span></h1>
       <p>I’m an IT student in Nasugbu, Batangas, focused on backend development, data engineering, and analytics.</p>
+      <div className="about-hero-accent" aria-hidden="true"><DitherField cells={30} rows={9} /></div>
     </header>
     <section className="about-statement">
       <div className="wrap about-statement-grid">

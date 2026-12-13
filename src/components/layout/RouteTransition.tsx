@@ -1,103 +1,84 @@
 import { flushSync } from 'react-dom'
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type MouseEventHandler, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useRef, type MouseEventHandler, type ReactNode } from 'react'
 import { Link, resolvePath, useLocation, useNavigate, type LinkProps, type NavigateOptions, type To } from 'react-router-dom'
-import { Logo } from '../ui/Logo'
+import { startPixelRouteVeil } from '../../lib/pixel-route-veil'
 
-const panels = [1, 2, 3, 4, 5] as const
 const TransitionContext = createContext<((to: To, options: NavigateOptions) => void) | null>(null)
 
 function motionIsAllowed() {
   return !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    && !window.matchMedia('(forced-colors: active)').matches
 }
 
 export function RouteTransitionProvider({ children }: { children: ReactNode }) {
   const navigate = useNavigate()
   const location = useLocation()
-  const [active, setActive] = useState(false)
-  const [mode, setMode] = useState<'native' | 'css'>('native')
-  const generation = useRef(0)
-  const resetTimer = useRef<number | undefined>(undefined)
+  const veilRef = useRef<HTMLCanvasElement>(null)
+  const cancelVeilRef = useRef<() => void>(() => {})
+  const pathnameRef = useRef(location.pathname)
 
-  const finish = useCallback((current: number) => {
-    if (current !== generation.current) return
-    window.clearTimeout(resetTimer.current)
-    setActive(false)
+  const startVeil = useCallback(() => {
+    if (!motionIsAllowed()) return
+    cancelVeilRef.current()
+    const canvas = veilRef.current
+    if (canvas) cancelVeilRef.current = startPixelRouteVeil(canvas)
   }, [])
 
-  const showFallback = useCallback(() => {
-    if (!motionIsAllowed()) return
-    const current = ++generation.current
-    window.clearTimeout(resetTimer.current)
-    setMode('css')
-    setActive(true)
-    resetTimer.current = window.setTimeout(() => finish(current), 540)
-  }, [finish])
+  const cancelVeil = useCallback(() => {
+    cancelVeilRef.current()
+    cancelVeilRef.current = () => {}
+  }, [])
 
   const go = useCallback((to: To, options: NavigateOptions) => {
     const target = resolvePath(to, location.pathname)
     if (!motionIsAllowed() || target.pathname === location.pathname) {
+      pathnameRef.current = target.pathname
       navigate(to, options)
       return
     }
 
-    const current = ++generation.current
-    window.clearTimeout(resetTimer.current)
-    const update = (transitionMode: 'native' | 'css') => flushSync(() => {
-      setMode(transitionMode)
-      setActive(true)
-      navigate(to, options)
-    })
-
-    if (typeof document.startViewTransition !== 'function') {
-      update('css')
-      resetTimer.current = window.setTimeout(() => finish(current), 540)
-      return
-    }
-
-    try {
-      const startedAt = performance.now()
-      const transition = document.startViewTransition(() => update('native'))
-      void transition.finished.then(
-        () => {
-          if (current !== generation.current) return
-          // Some engines finish after one frame despite declaring snapshot animations.
-          // Keep the existing CSS feedback; navigation itself has already committed.
-          if (performance.now() - startedAt < 100 && motionIsAllowed()) showFallback()
-          else finish(current)
-        },
-        (error: unknown) => {
-          finish(current)
-          const interrupted = error instanceof DOMException && error.name === 'AbortError'
-            || typeof error === 'string' && error.includes('Transition was skipped.')
-          if (!interrupted) console.error('Route view transition failed.', error)
-        },
-      )
-    } catch (error) {
-      update('css')
-      resetTimer.current = window.setTimeout(() => finish(current), 540)
-      console.error('Route view transition fell back to CSS.', error)
-    }
-  }, [finish, location.pathname, navigate, showFallback])
+    startVeil()
+    pathnameRef.current = target.pathname
+    flushSync(() => navigate(to, options))
+  }, [location.pathname, navigate, startVeil])
 
   useEffect(() => {
-    const onPopState = () => showFallback()
+    pathnameRef.current = location.pathname
+  }, [location.pathname])
+
+  useEffect(() => {
+    const onPopState = () => {
+      const nextPath = window.location.pathname
+      if (nextPath === pathnameRef.current) return
+      pathnameRef.current = nextPath
+      startVeil()
+    }
+    const onPreferenceChange = () => {
+      if (!motionIsAllowed()) cancelVeil()
+    }
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const forcedColors = window.matchMedia('(forced-colors: active)')
     window.addEventListener('popstate', onPopState, true)
+    reducedMotion.addEventListener('change', onPreferenceChange)
+    forcedColors.addEventListener('change', onPreferenceChange)
     return () => {
       window.removeEventListener('popstate', onPopState, true)
-      window.clearTimeout(resetTimer.current)
+      reducedMotion.removeEventListener('change', onPreferenceChange)
+      forcedColors.removeEventListener('change', onPreferenceChange)
+      cancelVeil()
     }
-  }, [showFallback])
+  }, [cancelVeil, startVeil])
 
   return (
     <TransitionContext.Provider value={go}>
       {children}
-      <div className="route-curtain" data-active={active} data-mode={mode} aria-hidden="true">
-        {panels.map((panel) => <span className="route-curtain__panel" data-panel={panel} key={panel} />)}
-        <span className="route-curtain__label">
-          <Logo tone="white" className="route-curtain__logo" />
-          <span>John Eduard De Villa · changing page</span>
-        </span>
-      </div>
+      <canvas
+        ref={veilRef}
+        className="route-pixel-veil"
+        aria-hidden="true"
+        data-active="false"
+        data-state="idle"
+      />
     </TransitionContext.Provider>
   )
 }

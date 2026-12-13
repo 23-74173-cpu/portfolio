@@ -23,65 +23,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 main:focus-visible { outline-offset: -4px; }
 main h1, [id] { scroll-margin-top: 6rem; }
 
-/* A route snapshot keeps the shell and focus model stable while its content changes. */
-.portfolio-page { view-transition-name: route-content; }
-.site-nav { view-transition-name: site-header; }
-.nav-links a[aria-current='page'] .nav-link-label::after { view-transition-name: nav-indicator; }
-
-::view-transition-group(route-content) {
-  animation-duration: var(--motion-page);
-  animation-timing-function: var(--ease-in-out);
-}
-::view-transition-group(route-content) { z-index: 0; }
-::view-transition-group(site-header) { z-index: 3; animation: none; }
-::view-transition-old(site-header) { display: none; }
-::view-transition-new(site-header) { animation: none; }
-::view-transition-group(nav-indicator) { z-index: 3; }
-::view-transition-old(route-content) {
-  animation: route-content-out var(--motion-panels) ease-in both;
-}
-::view-transition-new(route-content) {
-  animation: route-content-in 520ms var(--ease-out) both;
-}
-::view-transition-group(nav-indicator) {
-  animation-duration: 280ms;
-  animation-timing-function: var(--ease-out);
-}
-
-@keyframes route-content-out {
-  0%, 46% { opacity: 1; transform: translateY(0); }
-  58%, 100% { opacity: 0; transform: translateY(calc(var(--motion-distance-sm) * -1)); }
-}
-@keyframes route-content-in {
-  0%, 48% { opacity: 0; transform: translateY(var(--motion-distance-sm)); }
-  72% { opacity: .9; transform: translateY(0); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(route-content),
-  ::view-transition-group(nav-indicator),
-  ::view-transition-old(route-content),
-  ::view-transition-new(route-content) {
-    animation-duration: 100ms;
-    animation-delay: 0ms;
-    animation-timing-function: ease-out;
-  }
-  ::view-transition-new(route-content) { animation-name: route-content-fade; animation-duration: 170ms; animation-delay: 60ms; }
-  ::view-transition-old(route-content) { animation-name: route-content-fade-out; animation-duration: 80ms; }
-}
-@keyframes route-content-fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes route-content-fade-out { to { opacity: 0; } }
-
-@media (prefers-reduced-motion: no-preference) {
-  html:not(.has-view-transitions) .portfolio-page {
-    animation: fallback-route-in 180ms ease-out both;
-  }
-}
-@keyframes fallback-route-in {
-  from { opacity: .82; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
 .sr-only {
   position: absolute;
   width: 1px;

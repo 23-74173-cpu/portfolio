@@ -7,9 +7,6 @@ import './styles/base.css'
 import './styles/portfolio.css'
 import App from './App'
 
-const supportsViewTransitions = typeof document.startViewTransition === 'function'
-document.documentElement.classList.toggle('has-view-transitions', supportsViewTransitions)
-
 const root = document.getElementById('root')
 if (!root) throw new Error('The application root is missing from index.html.')
 

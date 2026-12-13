@@ -73,6 +73,14 @@ const routes = ['/', '/projects', '/experience', '/about', '/contact']
 const routeLabels = ['home', 'projects', 'experience', 'about', 'contact']
 await mkdir(out, { recursive: true })
 
+async function waitForRouteMetadata(page, route) {
+  const expectedPath = route === '/' ? '/' : route
+  await page.waitForFunction((expected) => {
+    const canonical = document.querySelector('link[rel="canonical"]')?.href
+    return location.pathname === expected && canonical && new URL(canonical).pathname === expected
+  }, expectedPath)
+}
+
 async function check(name, run) {
   if (process.env.QA_FILTER && !name.includes(process.env.QA_FILTER)) return
   try {
@@ -88,14 +96,33 @@ async function check(name, run) {
 function af(name, fn) { return check(name, async () => await fn()) }
 
 async function runChecks() {
-  // 1-8: Branding motion checks
+  // Editorial Pixel route transition checks.
   const motionPage = await pageIn(context, { viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' })
   observe(motionPage)
-  await af('normal-motion navigation uses a native route transition or a visible fallback', async () => {
+  await af('Editorial Pixel navigation uses one ordered block veil and avoids a stacked View Transition', async () => {
     await motionPage.goto(`${base}/`, { waitUntil: 'networkidle' })
-    const supported = await motionPage.evaluate(() => typeof document.startViewTransition === 'function')
-    const fallbackCurtain = await motionPage.locator('.route-curtain').count()
-    assert.ok(supported || fallbackCurtain === 1, 'no native transition API or CSS curtain fallback')
+    await motionPage.evaluate(() => {
+      window.__viewTransitionCalls = 0
+      Object.defineProperty(document, 'startViewTransition', { configurable: true, value: (update) => { window.__viewTransitionCalls += 1; update(); return { finished: Promise.resolve() } } })
+    })
+    await motionPage.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Projects' }).click()
+    await motionPage.waitForURL('**/projects')
+    await motionPage.waitForFunction(() => document.querySelector('.route-pixel-veil')?.dataset.active === 'true', null, { timeout: 2500 })
+    const active = await motionPage.evaluate(() => ({
+      state: document.querySelector('.route-pixel-veil')?.dataset.state,
+      hidden: document.querySelector('.route-pixel-veil')?.getAttribute('aria-hidden'),
+      opacity: getComputedStyle(document.querySelector('.route-pixel-veil')).opacity,
+      nativeCalls: window.__viewTransitionCalls,
+      legacyCurtains: document.querySelectorAll('.route-curtain').length,
+    }))
+    assert.equal(active.state, 'playing')
+    assert.equal(active.hidden, 'true')
+    assert.equal(active.opacity, '1')
+    assert.equal(active.nativeCalls, 0)
+    assert.equal(active.legacyCurtains, 0)
+    await motionPage.waitForTimeout(360)
+    const settled = await motionPage.locator('.route-pixel-veil').evaluate((node) => ({ active: node.dataset.active, state: node.dataset.state, opacity: getComputedStyle(node).opacity }))
+    assert.deepEqual(settled, { active: 'false', state: 'done', opacity: '0' })
   })
   await af('branding keeps the approved header wordmark mounted across route changes', async () => {
     for (const route of ['/', '/projects', '/experience', '/about', '/contact']) {
@@ -104,53 +131,34 @@ async function runChecks() {
       assert.ok(wordmark, `wordmark mounted on ${route}`)
     }
   })
-  await af('rapid repeated route navigation settles on the last destination', async () => {
+  await af('rapid route interruptions restart and settle on the last destination', async () => {
     await motionPage.goto(`${base}/`, { waitUntil: 'networkidle' })
-    for (const route of ['/projects', '/experience', '/about']) {
-      await motionPage.goto(`${base}${route}`, { waitUntil: 'networkidle' })
+    for (const [route, label] of [['/projects', 'Projects'], ['/experience', 'Experience & skills'], ['/about', 'About'], ['/contact', 'Contact']]) {
+      await motionPage.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: label, exact: true }).click()
+      await motionPage.waitForURL(`**${route}`)
+      await motionPage.waitForTimeout(45)
     }
-    await motionPage.goto(`${base}/contact`, { waitUntil: 'networkidle' })
+    await motionPage.waitForTimeout(340)
     const url = await motionPage.evaluate(() => window.location.pathname)
     assert.equal(url, '/contact')
+    assert.equal(await motionPage.locator('.route-pixel-veil').getAttribute('data-active'), 'false')
   })
-  await af('route navigation has an animated fallback when the View Transition API is unavailable', async () => {
+  await af('pixel transition respects reduced motion and retains the existing navigation path', async () => {
     await motionPage.goto(`${base}/`, { waitUntil: 'networkidle' })
-    await motionPage.evaluate(() => Object.defineProperty(document, 'startViewTransition', { configurable: true, value: undefined }))
+    await motionPage.emulateMedia({ reducedMotion: 'reduce' })
     await motionPage.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Projects' }).click()
-    const curtain = motionPage.locator('.route-curtain')
-    assert.equal(await curtain.getAttribute('data-mode'), 'css')
-    assert.equal(await curtain.getAttribute('data-active'), 'true')
-    assert.equal(await curtain.getAttribute('aria-hidden'), 'true')
+    await motionPage.waitForURL('**/projects')
+    const reduced = await motionPage.locator('.route-pixel-veil').evaluate((node) => ({ active: node.dataset.active, opacity: getComputedStyle(node).opacity }))
+    assert.deepEqual(reduced, { active: 'false', opacity: '0' })
+    assert.ok(await motionPage.locator('main h1').isVisible())
   })
-  await af('branding retains the CSS curtain when a native transition finishes without animating', async () => {
-    await motionPage.goto(`${base}/`, { waitUntil: 'networkidle' })
-    await motionPage.evaluate(() => Object.defineProperty(document, 'startViewTransition', {
-      configurable: true,
-      value: (update) => {
-        update()
-        return { finished: Promise.resolve() }
-      },
-    }))
-    await motionPage.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Projects' }).click()
-    const curtain = motionPage.locator('.route-curtain')
-    await motionPage.waitForFunction(() => {
-      const node = document.querySelector('.route-curtain')
-      return node?.getAttribute('data-mode') === 'css' && node.getAttribute('data-active') === 'true'
-    })
-    assert.equal(await curtain.locator('.route-curtain__panel').count(), 5)
-  })
-  await af('branding transition timings and reduced-motion styles match the declared motion tokens', async () => {
+  await af('pixel transition timing matches the shared 280ms token', async () => {
     await motionPage.goto(`${base}/`, { waitUntil: 'networkidle' })
     const timing = await motionPage.evaluate(() => {
       const styles = getComputedStyle(document.documentElement)
-      return { panels: styles.getPropertyValue('--motion-panels'), page: styles.getPropertyValue('--motion-page'), fast: styles.getPropertyValue('--motion-fast') }
+      return styles.getPropertyValue('--pixel-transition-duration').trim()
     })
-    assert.equal(Number.parseFloat(timing.panels) * (timing.panels.includes('ms') ? 1 : 1000), 420)
-    assert.equal(Number.parseFloat(timing.page) * (timing.page.includes('ms') ? 1 : 1000), 360)
-    assert.equal(Number.parseFloat(timing.fast) * (timing.fast.includes('ms') ? 1 : 1000), 120)
-    await motionPage.emulateMedia({ reducedMotion: 'reduce' })
-    const reducedMotion = await motionPage.evaluate(() => getComputedStyle(document.querySelector('.route-curtain')).display)
-    assert.equal(reducedMotion, 'none')
+    assert.equal(Number.parseFloat(timing) * (timing.includes('ms') ? 1 : 1000), 280)
   })
   await af('branding reserves visible geometry for the header wordmark', async () => {
     await motionPage.goto(`${base}/`, { waitUntil: 'networkidle' })
@@ -161,11 +169,53 @@ async function runChecks() {
     const resp = await motionPage.request.get(`${base}/PixProfilePic.avif`)
     assert.ok(resp.ok(), `status ${resp.status()}`)
   })
-  await af('branding curtain label includes the approved wordmark and transition announcement', async () => {
+  await af('legacy curtain is not mounted as a second active transition system', async () => {
     await motionPage.goto(`${base}/`, { waitUntil: 'networkidle' })
-    const label = motionPage.locator('.route-curtain__label')
-    assert.equal(await label.count(), 1)
-    assert.ok(await label.locator('img').count() > 0, 'brand mark is missing from curtain label')
+    assert.equal(await motionPage.locator('.route-curtain').count(), 0)
+    assert.equal(await motionPage.locator('.route-pixel-veil').count(), 1)
+  })
+  await af('Get in touch CTA and hamburger controls use the corrected desktop and compact mobile header', async () => {
+    await motionPage.goto(`${base}/`, { waitUntil: 'networkidle' })
+    await motionPage.mouse.move(0, 0)
+    const cta = motionPage.getByRole('link', { name: /Get in touch/ }).first()
+    const desktopCta = await cta.evaluate((node) => {
+      const rect = node.getBoundingClientRect()
+      const style = getComputedStyle(node)
+      return { visible: rect.width > 0 && style.display !== 'none', height: rect.height, background: style.backgroundColor, color: style.color }
+    })
+    assert.equal(desktopCta.visible, true)
+    assert.ok(desktopCta.height >= 44, `desktop CTA target is ${desktopCta.height}px high`)
+    assert.equal(desktopCta.background, 'rgb(32, 33, 30)')
+    assert.equal(desktopCta.color, 'rgb(241, 240, 235)')
+
+    for (const width of [390, 320]) {
+      await motionPage.setViewportSize({ width, height: 844 })
+      await motionPage.mouse.move(0, 0)
+      const mobile = await cta.evaluate((node) => {
+        const rect = node.getBoundingClientRect()
+        return { visible: rect.width > 0 && getComputedStyle(node).display !== 'none', width: rect.width, height: rect.height, documentWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth }
+      })
+      assert.equal(mobile.visible, true, `Get in touch CTA is hidden at ${width}px`)
+      assert.ok(mobile.width >= 80, `${width}px CTA is too small: ${mobile.width}px`)
+      assert.ok(mobile.height >= 44, `${width}px CTA target is too short: ${mobile.height}px`)
+      assert.ok(mobile.documentWidth <= mobile.clientWidth + 1, `${width}px nav overflows`)
+
+      const toggle = motionPage.getByRole('button', { name: 'Open navigation', exact: true })
+      const toggleBox = await toggle.boundingBox()
+      assert.ok(toggleBox && toggleBox.width >= 44 && toggleBox.height >= 44, `${width}px hamburger target is too small`)
+      await toggle.click()
+      assert.equal(await motionPage.getByRole('button', { name: 'Close navigation', exact: true }).getAttribute('aria-expanded'), 'true')
+      await motionPage.waitForTimeout(150)
+      const openStyle = await motionPage.getByRole('button', { name: 'Close navigation', exact: true }).evaluate((node) => ({ background: getComputedStyle(node).backgroundColor, color: getComputedStyle(node).color }))
+      assert.notEqual(openStyle.background, 'rgba(0, 0, 0, 0)')
+      assert.notEqual(openStyle.background, openStyle.color, 'open-state icon lacks contrast against its fill')
+      await motionPage.keyboard.press('Escape')
+      assert.equal(await motionPage.getByRole('button', { name: 'Open navigation', exact: true }).getAttribute('aria-expanded'), 'false')
+    }
+
+    await motionPage.getByRole('link', { name: /Get in touch/ }).first().click()
+    await motionPage.waitForURL('**/contact')
+    assert.equal(await motionPage.evaluate(() => window.location.pathname), '/contact')
   })
   await motionPage.close()
 
@@ -190,6 +240,7 @@ async function runChecks() {
 
       await af(`${viewport.name} ${route} has one heading, description, main landmark and no demo copy`, async () => {
         await page.goto(`${base}${route}`, { waitUntil: 'networkidle' })
+        await waitForRouteMetadata(page, route)
         const audit = await page.evaluate(() => ({
           headings: document.querySelectorAll('h1').length,
           title: document.title,
@@ -222,6 +273,7 @@ async function runChecks() {
 
       await af(`${viewport.name} ${route} has route-specific canonical and absolute social metadata`, async () => {
         await page.goto(`${base}${route}`, { waitUntil: 'networkidle' })
+        await waitForRouteMetadata(page, route)
         const meta = await page.evaluate(() => ({
           canonical: document.querySelector('link[rel="canonical"]')?.href ?? '',
           ogUrl: document.querySelector('meta[property="og:url"]')?.content ?? '',
@@ -280,10 +332,11 @@ async function runChecks() {
         await page.goto(`${base}${route}`, { waitUntil: 'networkidle' })
         await page.emulateMedia({ reducedMotion: 'reduce' })
         assert.ok(await page.locator('main h1').isVisible(), 'route content hidden with reduced motion')
-        assert.equal(await page.locator('.route-curtain').evaluate((node) => getComputedStyle(node).display), 'none')
+        assert.equal(await page.locator('.route-pixel-veil').getAttribute('data-active'), 'false')
+        assert.equal(await page.locator('.route-pixel-veil').evaluate((node) => getComputedStyle(node).opacity), '0')
         await page.emulateMedia({ reducedMotion: 'no-preference' })
         assert.ok(await page.locator('main h1').isVisible(), 'route content hidden with normal motion')
-        assert.notEqual(await page.locator('.route-curtain').evaluate((node) => getComputedStyle(node).display), 'none')
+        assert.equal(await page.locator('.route-pixel-veil').getAttribute('data-active'), 'false')
       })
 
       await page.screenshot({ path: path.join(out, `${label}-${viewport.name}.png`), fullPage: true })
@@ -503,6 +556,137 @@ async function runChecks() {
     assert.match(await llms.text(), /Project Lead & Web Application Developer/)
   })
   await layratePage.close()
+
+  const editorialPage = await pageIn(context, { viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' })
+  observe(editorialPage)
+  await af('Editorial Pixel core effects are integrated with a height-neutral Home accent and static fallbacks', async () => {
+    await editorialPage.goto(`${base}/`, { waitUntil: 'networkidle' })
+    const home = await editorialPage.evaluate(() => {
+      const box = (selector) => {
+        const rect = document.querySelector(selector).getBoundingClientRect()
+        return { top: rect.top, bottom: rect.bottom, width: rect.width, height: rect.height }
+      }
+      const field = document.querySelector('.hero-dither')
+      const image = document.querySelector('.hero-portrait-frame img')
+      const pixel = document.querySelector('.pixel-portrait')
+      return {
+        card: box('.hero-visual'),
+        frame: box('.hero-portrait-frame'),
+        caption: box('.hero-caption'),
+        dither: box('.hero-dither'),
+        ditherPosition: getComputedStyle(field).position,
+        portraitCanvas: { ariaHidden: pixel?.getAttribute('aria-hidden'), opacity: pixel ? getComputedStyle(pixel).opacity : null },
+        imageAlt: image?.alt,
+        captionText: document.querySelector('.hero-caption')?.textContent,
+        revealSession: sessionStorage.getItem('jedv:pixel-portrait-revealed'),
+      }
+    })
+    assert.equal(home.ditherPosition, 'absolute')
+    assert.equal(Math.abs(home.card.height - 585.9) < 1, true)
+    assert.equal(Math.abs(home.frame.width - home.card.width + 34) < 1, true)
+    assert.equal(home.dither.width, 64)
+    assert.equal(home.dither.height, 9)
+    assert.ok(home.dither.top >= home.caption.bottom)
+    assert.ok(home.dither.bottom <= home.card.bottom)
+    assert.equal(home.portraitCanvas.ariaHidden, 'true')
+    assert.equal(home.portraitCanvas.opacity, '0')
+    assert.equal(home.revealSession, null)
+    assert.match(home.imageAlt, /John Eduard De Villa/)
+    assert.match(home.captionText, /Developer \/ Analyst/)
+
+    await editorialPage.goto(`${base}/about`, { waitUntil: 'networkidle' })
+    assert.equal(await editorialPage.locator('.about-hero-accent canvas').count(), 1)
+    assert.equal(await editorialPage.locator('.credential-link').count(), 12)
+
+    await editorialPage.goto(`${base}/experience`, { waitUntil: 'networkidle' })
+    assert.equal(await editorialPage.locator('[data-reveal-item]').count(), 11)
+    assert.equal(await editorialPage.locator('.activity-section').count(), 1)
+    assert.ok(await editorialPage.getByRole('heading', { name: 'Development activity', exact: true }).isVisible())
+  })
+  const slowPixelPage = await pageIn(context, { viewport: { width: 1440, height: 1000 }, reducedMotion: 'no-preference' })
+  observe(slowPixelPage)
+  await slowPixelPage.addInitScript(() => {
+    sessionStorage.clear()
+    const raf = window.requestAnimationFrame.bind(window)
+    let delayed = false
+    window.requestAnimationFrame = (callback) => {
+      const canvas = document.querySelector('.pixel-portrait')
+      if (!delayed && canvas?.dataset.pixelReveal === 'playing') {
+        delayed = true
+        return window.setTimeout(() => callback(performance.now()), 120)
+      }
+      return raf(callback)
+    }
+  })
+  await af('Editorial Pixel falls back to the sharp image after an over-budget frame gap', async () => {
+    await slowPixelPage.goto(`${base}/`, { waitUntil: 'domcontentloaded' })
+    await slowPixelPage.waitForFunction(() => document.querySelector('.pixel-portrait')?.dataset.pixelReveal === 'skipped', null, { timeout: 5000 })
+    const state = await slowPixelPage.evaluate(() => ({
+      reveal: document.querySelector('.pixel-portrait').dataset.pixelReveal,
+      opacity: getComputedStyle(document.querySelector('.pixel-portrait')).opacity,
+      skip: sessionStorage.getItem('jedv:pixel-portrait-skipped'),
+      completed: sessionStorage.getItem('jedv:pixel-portrait-revealed'),
+    }))
+    assert.deepEqual(state, { reveal: 'skipped', opacity: '0', skip: '1', completed: null })
+  })
+  await slowPixelPage.close()
+  await af('height-neutral Home portrait geometry remains stable at mobile and narrow widths', async () => {
+    for (const [width, height] of [[390, 427.4], [320, 369.2]]) {
+      await editorialPage.setViewportSize({ width, height: 844 })
+      await editorialPage.goto(`${base}/`, { waitUntil: 'networkidle' })
+      const metrics = await editorialPage.evaluate(() => ({
+        card: document.querySelector('.hero-visual').getBoundingClientRect().toJSON(),
+        caption: document.querySelector('.hero-caption').getBoundingClientRect().toJSON(),
+        dither: document.querySelector('.hero-dither')?.getBoundingClientRect().toJSON() ?? null,
+        ditherPosition: document.querySelector('.hero-dither') ? getComputedStyle(document.querySelector('.hero-dither')).position : null,
+        scrollWidth: document.documentElement.scrollWidth,
+        clientWidth: document.documentElement.clientWidth,
+      }))
+      assert.ok(metrics.dither, `${width}px Home dither field is missing`)
+      assert.equal(metrics.ditherPosition, 'absolute')
+      assert.ok(Math.abs(metrics.card.height - height) < 1, `${width}px card height changed: ${metrics.card.height}px`)
+      assert.ok(metrics.dither.top >= metrics.caption.bottom, `${width}px Home dither overlaps the caption`)
+      assert.ok(metrics.dither.bottom <= metrics.card.bottom, `${width}px Home dither escapes the card`)
+      assert.ok(metrics.scrollWidth <= metrics.clientWidth + 1, `${width}px Home overflow: ${metrics.scrollWidth}/${metrics.clientWidth}`)
+    }
+  })
+  await af('LayRate architecture is semantic, verified, and distinguishes team capabilities from web-app contribution', async () => {
+    await editorialPage.setViewportSize({ width: 1440, height: 1000 })
+    await editorialPage.goto(`${base}/projects`, { waitUntil: 'networkidle' })
+    const plate = editorialPage.locator('#layrate .layrate-architecture')
+    assert.equal(await plate.count(), 1)
+    assert.equal(await editorialPage.getByRole('img', { name: 'LayRate team system architecture' }).count(), 1)
+    assert.match(await plate.innerText(), /Team system/)
+    assert.match(await plate.innerText(), /My web-app contribution/)
+    assert.match(await plate.innerText(), /One egg collection slot/)
+    assert.match(await plate.innerText(), /Manual logging/)
+    assert.match(await plate.innerText(), /Arduino Uno R3/)
+    assert.match(await plate.innerText(), /Raspberry Pi 5/)
+    assert.match(await plate.innerText(), /XGBoost \/ SARIMA/)
+    assert.match(await plate.innerText(), /does not specify the physical Arduino-to-Pi interface/i)
+    assert.equal(await plate.locator('details summary').textContent(), 'Text equivalent')
+    assert.match(await editorialPage.locator('#layrate .project-detail-foot').innerText(), /prepared its technical and project documentation/i)
+    assert.equal(await editorialPage.locator('#layrate .layrate-data-flow').count(), 0)
+  })
+  await af('LayRate architecture scrolls inside its labeled region without page overflow on narrow screens', async () => {
+    await editorialPage.setViewportSize({ width: 320, height: 720 })
+    await editorialPage.goto(`${base}/projects`, { waitUntil: 'networkidle' })
+    const region = editorialPage.locator('#layrate .layrate-architecture__scroll')
+    const metrics = await editorialPage.evaluate(() => ({
+      client: document.documentElement.clientWidth,
+      scroll: document.documentElement.scrollWidth,
+      diagramClient: document.querySelector('.layrate-architecture__scroll').clientWidth,
+      diagramScroll: document.querySelector('.layrate-architecture__scroll').scrollWidth,
+      tabIndex: document.querySelector('.layrate-architecture__scroll').tabIndex,
+    }))
+    assert.ok(metrics.scroll <= metrics.client + 1, `document overflows: ${metrics.scroll}/${metrics.client}`)
+    assert.ok(metrics.diagramScroll > metrics.diagramClient, 'narrow diagram is not scrollable within its region')
+    assert.equal(metrics.tabIndex, 0)
+    await region.focus()
+    await editorialPage.keyboard.press('End')
+    assert.ok(await region.evaluate((node) => node.scrollLeft > 0), 'keyboard cannot reach the diagram’s far edge')
+  })
+  await editorialPage.close()
 
   // Enhancement: GitHub calendar with approved API origin
   const activity = await pageIn(context)
